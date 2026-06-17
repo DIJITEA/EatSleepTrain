@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кушать, спать, качаться</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-glow bg-glow-blue"></div>
+<div class="bg-glow bg-glow-green"></div>
+
+<div class="container">
+    <div class="top-bar">
+        <button class="theme-toggle-btn" id="theme-btn">
+            <span id="theme-icon">🌙</span> <span id="theme-text">Темная тема</span>
+        </button>
+    </div>
+
+    <header>
+        <h1>Кушать, спать, качаться</h1>
+        <p>План тренировок</p>
+    </header>
+
+    <div class="progress-card glass-panel">
+        <div class="progress-header">
+            <span>Выполнение плана на неделю</span>
+            <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-bar"></div>
+        </div>
+    </div>
+
+    <div class="day-selector-wrapper glass-panel">
+        <div class="day-slider-indicator" id="slider-indicator"></div>
+        <div class="day-selector" id="main-day-selector">
+        </div>
+    </div>
+
+    <div id="day-cards-container"></div>
+
+    <div class="footer-buttons">
+        <button class="btn-link" id="reset-btn">
+            <span style="font-size: 16px; transform: scaleX(-1); display: inline-block;">↻</span> 
+            Сбросить историю тренировок
+        </button>
+    </div>
+</div>
+
+<div class="modal-form-container" id="modal-container">
+    <div class="modal-content glass-panel">
+        <h3 id="modal-title">Добавить упражнение</h3>
+        <input type="hidden" id="form-day-id">
+
+        <div class="modal-tabs">
+            <button class="modal-tab-btn active" data-target="tab-db">Из базы</button>
+            <button class="modal-tab-btn" data-target="tab-custom">Новое вручную</button>
+        </div>
+
+        <div class="modal-tab-body active" id="tab-db">
+            <input type="text" class="db-search" id="db-search-input" placeholder="Поиск упражнения...">
+            <div id="db-list-container">
+            </div>
+        </div>
+
+        <div class="modal-tab-body" id="tab-custom">
+            <div class="form-group">
+                <label for="input-name">Название</label>
+                <input type="text" id="input-name" placeholder="Например: Жим штанги лежа" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label for="input-meta">Параметры / Подходы</label>
+                <input type="text" id="input-meta" placeholder="Например: 3 × 10-12 повт.">
+            </div>
+            <button class="btn-ui btn-ui-submit" id="btn-submit" style="width:100%">Создать и добавить</button>
+        </div>
+
+        <div class="form-actions">
+            <button class="btn-ui btn-ui-cancel" id="btn-cancel">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
